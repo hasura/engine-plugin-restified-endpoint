@@ -1,4 +1,4 @@
-FROM node:24 AS base
+FROM us-docker.pkg.dev/hasura-container-images/external-images/docker.io/library/node:24-stable AS base
 
 WORKDIR /app
 
