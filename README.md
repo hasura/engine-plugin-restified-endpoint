@@ -68,32 +68,26 @@ AWS Lambda requires us to upload the source code. So you need to clone this repo
 
 1. Edit configuration at `src/config.ts`.
 2. Edit the GraphQL endpoint at `src/lambda.ts`.
-3. Build the code and dependencies for Lambda manifests.
-   - **Linux / MacOS**
+3. Build the code and install the locked Lambda runtime dependencies into `dist`:
 
-     ```bash
-     npm run build:lambda
-     ```
+   ```bash
+   npm run build:lambda
+   ```
 
-   - **Windows**
-     - Run `npm run build`.
-     - Copy `package.lambda.json` to `dist/package.lambda.json`.
-     - Go to `dist` folder and install packages `npm install`.
-
-4. Install AWS CDK `npm install -g aws-cdk`.
+4. Run the AWS CDK commands below with the CLI installed in this repository.
 5. Login or export environment variables of AWS account.
 6. Edit the desired region config in `bin/serverless-aws.ts`.
 7. Run bootstrap for the first deployment.
 
 ```bash
-cdk synth
-cdk bootstrap
+npx cdk synth
+npx cdk bootstrap
 ```
 
 8. Deploy the stack.
 
 ```bash
-cdk deploy
+npx cdk deploy
 ```
 
 ### CloudFlare worker
@@ -119,7 +113,7 @@ deployed plugin will be displayed in the terminal.
 
 ## Development (Express)
 
-To run the plugin locally using Express, you can use the following steps:
+Use Node.js 24 for local development, matching CI and the Docker build.
 
 1. Install dependencies:
 
