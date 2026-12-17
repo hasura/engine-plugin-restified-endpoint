@@ -8,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
 
       - name: install tools
-        run: |
-          npm install
+        run: npm ci
 
       - name: typecheck with tsc
         run: |
@@ -21,11 +23,13 @@ jobs:
     name: Check formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
 
       - name: install tools
-        run: |
-          npm install
+        run: npm ci
 
       - name: check formatting
         run: |

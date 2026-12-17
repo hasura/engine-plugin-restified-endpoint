@@ -12,42 +12,51 @@
     "format": "npx --yes prettier --write .",
     "build": "tsc",
     "build:lambda": "npm run build && npm run install-lambda-packages",
-    "install-lambda-packages": "cp package.lambda.json dist/package.json && cd dist && npm install",
+    "install-lambda-packages": "node -e \"const fs = require('node:fs'); fs.copyFileSync('package.lambda.json', 'dist/package.json'); fs.copyFileSync('package.lambda-lock.json', 'dist/package-lock.json');\" && cd dist && npm ci --omit=dev",
     "serve": "NODE_PATH=./dist node dist/app.js",
     "serve-dev": "nodemon src/app.ts",
     "test": "jest",
     "test:update": "jest --updateSnapshot"
   },
   "devDependencies": {
+    "@microlabs/otel-cf-workers": "^1.0.0-rc.52",
     "@types/express": "^5.0.5",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
-    "aws-cdk": "2.1031.2",
-    "jest": "^30.2.0",
+    "aws-cdk": "2.1151.0",
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "^10.5.0",
+    "jest": "^30.5.2",
     "nodemon": "^3.1.11",
-    "ts-jest": "^29.4.5",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "wrangler": "^4.47.0"
+    "wrangler": "^4.175.0"
   },
   "dependencies": {
-    "@microlabs/otel-cf-workers": "^1.0.0-rc.52",
     "@opentelemetry/api": "1.9.0",
-    "@opentelemetry/core": "2.2.0",
-    "@opentelemetry/instrumentation": "0.208.0",
-    "@opentelemetry/instrumentation-http": "0.208.0",
-    "@opentelemetry/propagator-b3": "2.2.0",
-    "@opentelemetry/resources": "2.2.0",
-    "@opentelemetry/sdk-node": "^0.208.0",
-    "@opentelemetry/sdk-trace-base": "2.2.0",
-    "@opentelemetry/sdk-trace-node": "2.2.0",
-    "@opentelemetry/semantic-conventions": "1.38.0",
-    "aws-cdk-lib": "2.223.0",
-    "constructs": "^10.4.3",
-    "express": "^5.1.0",
-    "pino": "^10.1.0",
+    "@opentelemetry/core": "2.12.2",
+    "@opentelemetry/exporter-trace-otlp-http": "0.223.3",
+    "@opentelemetry/instrumentation-http": "0.223.3",
+    "@opentelemetry/otlp-exporter-base": "0.223.3",
+    "@opentelemetry/propagator-b3": "2.12.2",
+    "@opentelemetry/sdk-node": "0.223.3",
+    "@opentelemetry/sdk-trace-base": "2.12.2",
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "serverless-http": "^4.0.0",
-    "zod": "^4.1.12"
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@microlabs/otel-cf-workers": {
+      "@opentelemetry/exporter-trace-otlp-http": "$@opentelemetry/exporter-trace-otlp-http",
+      "@opentelemetry/otlp-exporter-base": "$@opentelemetry/otlp-exporter-base",
+      "@opentelemetry/otlp-transformer": "0.223.3"
+    },
+    "glob": "15.0.5",
+    "test-exclude": {
+      "minimatch": "11.0.13"
+    }
   }
 }
